@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RADAR KEBON LELANG - Media Informasi dan Berita Warga</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldDark: '#0f382b',
+                        emeraldBase: '#1b4d3e',
+                        emeraldLight: '#2c6b56',
+                        goldAccent: '#d4af37',
+                        goldLight: '#f3e5ab'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom Marquee Animation for Running Text */
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+        /* Custom scrollbar for gold accents */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1b4d3e;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
+
+    <div class="bg-emeraldDark text-white text-xs sm:text-sm py-2 px-4 shadow-inner border-b border-goldAccent/30">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <!-- Digital Clock & Date -->
+            <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1.5 text-goldAccent font-medium">
+                    <i class="fa-regular fa-clock"></i> <span id="digital-clock">00:00:00 WITA</span>
+                </span>
+                <span class="hidden md:inline text-emerald-300">|</span>
+                <span id="current-date" class="hidden md:inline text-gray-200">Selasa, 21 Juli 2026</span>
+            </div>
+            <!-- Running Text Announcement Banner -->
+            <div class="overflow-hidden w-full sm:w-1/2 md:w-3/5 bg-emeraldBase/80 px-3 py-1 rounded border border-goldAccent/20 flex items-center">
+                <span class="bg-goldAccent text-emeraldDark font-bold px-2 py-0.5 rounded text-xs mr-2 uppercase tracking-wide shrink-0">Info Penting</span>
+                <div class="overflow-hidden whitespace-nowrap">
+                    <p class="animate-marquee text-goldLight text-xs sm:text-sm">
+                        📢 Pengumuman Kerja Bakti Massal pembersihan saluran air lingkungan akan dilaksanakan hari Minggu pukul 07.00 WITA di Masjid Al-Mizan. | Posyandu Balita hadir di Balai Warga Senin besok.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header class="bg-emeraldBase text-white shadow-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo & Title -->
+            <a href="#beranda" onclick="switchTab('beranda')" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 bg-goldAccent rounded-full flex items-center justify-center text-emeraldDark font-bold text-xl shadow-lg border-2 border-white group-hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                        RADAR KEBON LELANG <span class="text-xs bg-goldAccent text-emeraldDark px-2 py-0.5 rounded font-bold">Warga</span>
+                    </h1>
+                    <p class="text-xs text-goldLight italic">Media Informasi dan Berita Warga Kebon Lelang</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Menu -->
+            <nav class="hidden lg:flex items-center gap-1 font-medium">
+                <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-lg text-sm transition-all bg-emeraldLight text-goldAccent font-semibold shadow-inner">Beranda</button>
+                <button onclick="switchTab('berita')" id="nav-berita" class="nav-btn px-3 py-2 rounded-lg text-sm transition-all hover:bg-emeraldLight hover:text-goldAccent">Berita Warga</button>
+                <button onclick="switchTab('pengumuman')" id="nav-pengumuman" class="nav-btn px-3 py-2 rounded-lg text-sm transition-all hover:bg-emeraldLight hover:text-goldAccent">Pengumuman</button>
+                <button onclick="switchTab('tentang')" id="nav-tentang" class="nav-btn px-3 py-2 rounded-lg text-sm transition-all hover:bg-emeraldLight hover:text-goldAccent">Tentang Kami</button>
+                <button onclick="switchTab('kontak')" id="nav-kontak" class="nav-btn px-3 py-2 rounded-lg text-sm transition-all hover:bg-emeraldLight hover:text-goldAccent">Kontak</button>
+                <button onclick="switchTab('panduan')" id="nav-panduan" class="nav-btn px-3 py-2 rounded-lg text-sm transition-all hover:bg-emeraldLight hover:text-goldAccent flex items-center gap-1">
+                    <i class="fa-solid fa-book-open"></i> Cara Posting
+                </button>
+                <!-- Admin Button -->
+                <button onclick="openAdminLogin()" class="ml-2 bg-goldAccent text-emeraldDark px-3 py-2 rounded-lg text-xs font-bold hover:bg-goldLight transition-all flex items-center gap-1 shadow">
+                    <i class="fa-solid fa-lock"></i> Panel Admin
+                </button>
+            </nav>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-white focus:outline-none p-2 rounded-lg hover:bg-emeraldLight">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-emeraldDark border-t border-emeraldLight px-4 py-3 space-y-2">
+            <button onclick="switchTab('beranda'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded text-sm hover:bg-emeraldLight text-white font-medium">Beranda</button>
+            <button onclick="switchTab('berita'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded text-sm hover:bg-emeraldLight text-white font-medium">Berita Warga</button>
+            <button onclick="switchTab('pengumuman'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded text-sm hover:bg-emeraldLight text-white font-medium">Pengumuman</button>
+            <button onclick="switchTab('tentang'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded text-sm hover:bg-emeraldLight text-white font-medium">Tentang Kami</button>
+            <button onclick="switchTab('kontak'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded text-sm hover:bg-emeraldLight text-white font-medium">Kontak Redaksi</button>
+            <button onclick="switchTab('panduan'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded text-sm hover:bg-emeraldLight text-white font-medium">Cara Posting</button>
+            <button onclick="openAdminLogin(); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded text-sm bg-goldAccent text-emeraldDark font-bold flex items-center gap-2">
+                <i class="fa-solid fa-lock"></i> Panel Admin (Kelola Web)
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- ================= VIEW: BERANDA ================= -->
+        <div id="view-beranda" class="tab-view space-y-8">
+            <!-- Hero Slider / Banner Section -->
+            <div class="relative bg-emeraldBase rounded-2xl overflow-hidden shadow-xl text-white">
+                <div class="absolute inset-0 bg-gradient-to-r from-emeraldDark via-emeraldBase/90 to-transparent z-10"></div>
+                <img id="slider-img" src="https://placehold.co/1200x500/1b4d3e/d4af37?text=Kegiatan+Warga+Kebon+Lelang" alt="Kegiatan Warga" class="w-full h-[320px] sm:h-[420px] object-cover opacity-60 transition-all duration-700">
+                
+                <div class="absolute inset-0 z-20 flex flex-col justify-center px-6 sm:px-12 max-w-2xl space-y-4">
+                    <span class="bg-goldAccent text-emeraldDark text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider w-max shadow">
+                        Warta Utama Warga
+                    </span>
+                    <h2 id="slider-title" class="text-2xl sm:text-4xl font-extrabold leading-tight text-white drop-shadow">
+                        Sukses! Gotong Royong Pembangunan Gapura Lingkungan Selesai
+                    </h2>
+                    <p id="slider-desc" class="text-sm sm:text-base text-gray-200 line-clamp-2">
+                        Warga RT 03 dan RT 04 bersama-sama merampungkan pembangunan gapura pintu masuk lingkungan Kebon Lelang dengan semangat kebersamaan yang tinggi.
+                    </p>
+                    <div class="flex items-center gap-4 pt-2">
+                        <button onclick="openDetailBerita(0)" class="bg-goldAccent text-emeraldDark font-bold px-5 py-2.5 rounded-xl shadow-lg hover:bg-goldLight transition-all flex items-center gap-2 text-sm">
+                            Baca Selengkapnya <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <span id="slider-date" class="text-xs text-goldLight flex items-center gap-1">
+                            <i class="fa-regular fa-calendar"></i> 20 Juli 2026
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Slider Controls -->
+                <div class="absolute bottom-4 right-4 z-30 flex gap-2">
+                    <button onclick="prevSlide()" class="bg-black/40 hover:bg-goldAccent hover:text-emeraldDark text-white p-2.5 rounded-full transition-all">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="bg-black/40 hover:bg-goldAccent hover:text-emeraldDark text-white p-2.5 rounded-full transition-all">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Notice Banner -->
+            <div class="bg-goldLight/70 border-l-4 border-goldAccent p-4 rounded-r-xl shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="text-emeraldBase text-2xl">
+                        <i class="fa-solid fa-bullhorn"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-emeraldDark text-sm sm:text-base">Pengumuman DKM Masjid Al-Mizan</h4>
+                        <p class="text-xs sm:text-sm text-gray-700">Pengajian rutin bulanan malam Jumat ini akan diisi oleh Tuan Guru H. Ahmad Sahroni.</p>
+                    </div>
+                </div>
+                <button onclick="switchTab('pengumuman')" class="bg-emeraldBase text-goldAccent text-xs font-semibold px-4 py-2 rounded-lg hover:bg-emeraldLight transition shadow shrink-0">
+                    Lihat Semua Pengumuman
+                </button>
+            </div>
+
+            <!-- Berita Terbaru & Pengumuman Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Left 2 Cols: Berita Terbaru -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="flex justify-between items-center border-b-2 border-emeraldBase/20 pb-3">
+                        <h3 class="text-xl font-bold text-emeraldDark flex items-center gap-2">
+                            <i class="fa-solid fa-newspaper text-goldAccent"></i> Berita Terbaru Warga
+                        </h3>
+                        <button onclick="switchTab('berita')" class="text-sm font-semibold text-emeraldBase hover:text-goldAccent flex items-center gap-1">
+                            Semua Berita <i class="fa-solid fa-angle-right"></i>
+                        </button>
+                    </div>
+
+                    <div id="home-news-list" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Right 1 Col: Pengumuman Terbaru Sidebar -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 space-y-4">
+                        <div class="border-b border-gray-100 pb-3">
+                            <h3 class="font-bold text-emeraldDark text-lg flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-list text-goldAccent"></i> Papan Pengumuman
+                            </h3>
+                        </div>
+                        <div id="home-announcements-list" class="space-y-4">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                        <button onclick="switchTab('pengumuman')" class="w-full text-center bg-gray-100 hover:bg-emeraldBase hover:text-white text-emeraldDark py-2 rounded-xl text-sm font-medium transition">
+                            Buka Papan Pengumuman Lengkap
+                        </button>
+                    </div>
+
+                    <!-- Quick Contact Widget -->
+                    <div class="bg-gradient-to-br from-emeraldBase to-emeraldDark text-white rounded-2xl p-6 shadow-md space-y-3">
+                        <h4 class="font-bold text-goldAccent text-base flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp"></i> Layanan Pengaduan & Info
+                        </h4>
+                        <p class="text-xs text-gray-200">Ada informasi kegiatan, warga sakit, atau pengumuman penting? Hubungi Redaksi via WhatsApp.</p>
+                        <a href="https://wa.me/6289686729315?text=Halo%20Redaksi%20Radar%20Kebon%20Lelang,%20saya%20ingin%20mengirimkan%20informasi..." target="_blank" class="block text-center bg-goldAccent text-emeraldDark font-bold py-2.5 rounded-xl text-sm hover:bg-goldLight transition shadow">
+                            <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp Redaksi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW: BERITA WARGA ================= -->
+        <div id="view-berita" class="tab-view hidden space-y-6">
+            <div class="bg-emeraldBase text-white p-6 sm:p-8 rounded-2xl shadow-lg flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-goldAccent">Berita Warga Kebon Lelang</h2>
+                    <p class="text-sm text-gray-200 mt-1">Kumpulan berita, laporan kegiatan, dan peristiwa terkini di lingkungan kita.</p>
+                </div>
+                <!-- Search Bar -->
+                <div class="w-full md:w-auto relative">
+                    <input type="text" id="search-berita" placeholder="Cari berita..." oninput="filterBerita()" class="w-full md:w-72 bg-emeraldDark/80 text-white placeholder-gray-300 text-sm px-4 py-2.5 rounded-xl border border-goldAccent/40 focus:outline-none focus:border-goldAccent pl-10 shadow-inner">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-goldAccent text-sm"></i>
+                </div>
+            </div>
+
+            <!-- List Berita Grid -->
+            <div id="full-news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- ================= VIEW: DETAIL BERITA ================= -->
+        <div id="view-detail-berita" class="tab-view hidden space-y-6 max-w-3xl mx-auto bg-white p-6 sm:p-10 rounded-2xl shadow-md border border-gray-100">
+            <button onclick="switchTab('berita')" class="bg-gray-100 hover:bg-emeraldBase hover:text-white text-emeraldDark font-medium px-4 py-2 rounded-xl text-sm transition flex items-center gap-2 w-max">
+                <i class="fa-solid fa-arrow-left"></i> Kembali ke Berita
+            </button>
+            <div class="space-y-3">
+                <span id="detail-kategori" class="bg-goldLight text-emeraldDark font-bold text-xs px-3 py-1 rounded-full uppercase">Kegiatan Warga</span>
+                <h2 id="detail-judul" class="text-2xl sm:text-3xl font-extrabold text-emeraldDark leading-snug">Judul Berita</h2>
+                <div class="flex items-center gap-4 text-xs sm:text-sm text-gray-500 border-b pb-4">
+                    <span class="flex items-center gap-1"><i class="fa-regular fa-calendar text-goldAccent"></i> <span id="detail-tanggal">20 Juli 2026</span></span>
+                    <span>•</span>
+                    <span class="flex items-center gap-1"><i class="fa-regular fa-user text-goldAccent"></i> Oleh: <span id="detail-penulis">Redaksi</span></span>
+                </div>
+            </div>
+            <img id="detail-img" src="" alt="Foto Berita" class="w-full h-72 sm:h-96 object-cover rounded-xl shadow-md">
+            <div id="detail-isi" class="text-gray-700 leading-relaxed space-y-4 text-base sm:text-lg">
+                <!-- Content here -->
+            </div>
+
+            <!-- Share via WhatsApp -->
+            <div class="pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm font-medium text-gray-600">Bagikan informasi berita ini ke warga lain:</p>
+                <button id="btn-share-wa" onclick="shareToWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow flex items-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Bagikan ke WhatsApp
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= VIEW: PENGUMUMAN ================= -->
+        <div id="view-pengumuman" class="tab-view hidden space-y-6">
+            <div class="bg-emeraldBase text-white p-6 sm:p-8 rounded-2xl shadow-lg">
+                <h2 class="text-2xl sm:text-3xl font-bold text-goldAccent">Papan Pengumuman Warga</h2>
+                <p class="text-sm text-gray-200 mt-1">Informasi resmi seputar Kerja Bakti, Pengajian, Posyandu, DKM, dan RT/RW Kebon Lelang.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="pengumuman-grid">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- ================= VIEW: TENTANG KAMI ================= -->
+        <div id="view-tentang" class="tab-view hidden max-w-4xl mx-auto bg-white p-8 sm:p-12 rounded-2xl shadow-md border border-gray-100 space-y-8">
+            <div class="text-center space-y-3">
+                <div class="w-16 h-16 bg-goldAccent rounded-full flex items-center justify-center text-emeraldDark font-bold text-2xl mx-auto shadow-lg border-2 border-white">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDark">Tentang RADAR KEBON LELANG</h2>
+                <p class="text-sm text-goldAccent font-semibold uppercase tracking-widest">Media Informasi dan Berita Warga Kebon Lelang</p>
+            </div>
+
+            <div class="bg-emeraldDark/5 p-6 rounded-2xl border-l-4 border-emeraldBase space-y-4">
+                <p class="text-base sm:text-lg text-gray-800 leading-relaxed font-medium italic">
+                    "RADAR KEBON LELANG adalah media informasi warga yang menyajikan berita, pengumuman, kegiatan sosial, keagamaan, dan pembangunan di lingkungan Kebon Lelang secara cepat, akurat, dan bermanfaat."
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
+                <div class="bg-gray-50 p-5 rounded-xl border border-gray-100 text-center space-y-2 shadow-sm">
+                    <div class="w-10 h-10 bg-emeraldBase text-goldAccent rounded-full flex items-center justify-center mx-auto text-lg">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h4 class="font-bold text-emeraldDark text-sm">Cepat & Ringan</h4>
+                    <p class="text-xs text-gray-600">Dapat diakses dengan lancar di perangkat seluler maupun komputer tanpa lag.</p>
+                </div>
+                <div class="bg-gray-50 p-5 rounded-xl border border-gray-100 text-center space-y-2 shadow-sm">
+                    <div class="w-10 h-10 bg-emeraldBase text-goldAccent rounded-full flex items-center justify-center mx-auto text-lg">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h4 class="font-bold text-emeraldDark text-sm">Gotong Royong</h4>
+                    <p class="text-xs text-gray-600">Mempererat tali silaturahmi antar warga RT/RW dan jamaah masjid.</p>
+                </div>
+                <div class="bg-gray-50 p-5 rounded-xl border border-gray-100 text-center space-y-2 shadow-sm">
+                    <div class="w-10 h-10 bg-emeraldBase text-goldAccent rounded-full flex items-center justify-center mx-auto text-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="font-bold text-emeraldDark text-sm">Transparan</h4>
+                    <p class="text-xs text-gray-600">Sumber informasi resmi kegiatan kemasyarakatan dan pengumuman lingkungan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW: KONTAK REDAKSI ================= -->
+        <div id="view-kontak" class="tab-view hidden max-w-4xl mx-auto space-y-8">
+            <div class="bg-emeraldBase text-white p-6 sm:p-8 rounded-2xl shadow-lg text-center space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-bold text-goldAccent">Kontak Redaksi</h2>
+                <p class="text-sm text-gray-200">Hubungi kami untuk pengiriman berita warga, pengumuman kegiatan, atau keperluan informasi lainnya.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Info Kontak -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-100 space-y-6">
+                    <h3 class="text-lg font-bold text-emeraldDark border-b pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-address-book text-goldAccent"></i> Sekretariat Redaksi
+                    </h3>
+                    
+                    <div class="space-y-4 text-sm text-gray-700">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-emeraldBase mt-1 text-lg"></i>
+                            <div>
+                                <strong class="block text-emeraldDark font-semibold">Alamat:</strong>
+                                Sekretariat Masjid Al-Mizan<br>
+                                Jl. Scorpio, Lingkungan Selaparang<br>
+                                Kelurahan Banjar, Ampenan, Kota Mataram
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-emeraldBase text-lg"></i>
+                            <div>
+                                <strong class="block text-emeraldDark font-semibold">Email Redaksi:</strong>
+                                <a href="mailto:redaksi@kebonlelang.id" class="text-emeraldBase hover:underline font-medium">redaksi@kebonlelang.id</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-emeraldBase text-xl"></i>
+                            <div>
+                                <strong class="block text-emeraldDark font-semibold">WhatsApp Redaksi:</strong>
+                                <a href="https://wa.me/6289686729315" target="_blank" class="text-emeraldBase hover:underline font-medium">+62 896 8672 9315</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/6289686729315" target="_blank" class="block text-center bg-emeraldBase hover:bg-emeraldLight text-white py-3 rounded-xl font-bold text-sm shadow transition">
+                        <i class="fa-brands fa-whatsapp mr-1 text-lg"></i> Chat Langsung via WhatsApp
+                    </a>
+                </div>
+
+                <!-- Form Kirim Pesan Cepat -->
+                <div class="bg-white p-8 rounded-2xl shadow-md border border-gray-100 space-y-6">
+                    <h3 class="text-lg font-bold text-emeraldDark border-b pb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-goldAccent"></i> Kirim Pesan / Berita Singkat
+                    </h3>
+                    
+                    <form onsubmit="submitPesan(event)" class="space-y-4 text-sm">
+                        <div>
+                            <label class="block font-medium text-gray-700 mb-1">Nama Pengirim / Warga</label>
+                            <input type="text" id="form-nama" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: Bpk. Budi Santoso">
+                        </div>
+                        <div>
+                            <label class="block font-medium text-gray-700 mb-1">Nomor WhatsApp</label>
+                            <input type="text" id="form-wa" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: 0812xxxxxxxx">
+                        </div>
+                        <div>
+                            <label class="block font-medium text-gray-700 mb-1">Isi Berita / Pesan / Pengumuman</label>
+                            <textarea id="form-pesan" rows="4" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Tulis informasi kegiatan atau pengumuman di sini..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-goldAccent hover:bg-goldLight text-emeraldDark font-bold py-3 rounded-xl shadow transition text-sm">
+                            Kirim ke Redaksi
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW: PANDUAN CARA POSTING & EDIT ================= -->
+        <div id="view-panduan" class="tab-view hidden max-w-4xl mx-auto bg-white p-8 sm:p-12 rounded-2xl shadow-md border border-gray-100 space-y-8">
+            <div class="border-b pb-6 space-y-2">
+                <span class="bg-goldAccent text-emeraldDark text-xs font-bold px-3 py-1 rounded-full uppercase">Panduan Pemula</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-emeraldDark">Cara Menggunakan Panel Admin & Posting Berita</h2>
+                <p class="text-sm text-gray-600">Panduan lengkap bagi pengurus atau warga untuk mengelola berita, pengumuman, dan gambar langsung dari browser atau file kode.</p>
+            </div>
+
+            <div class="space-y-6 text-sm text-gray-700 leading-relaxed">
+                <div class="bg-emeraldDark/5 p-6 rounded-2xl border-l-4 border-goldAccent space-y-2">
+                    <h4 class="font-bold text-emeraldDark text-base flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-goldAccent"></i> Fitur Panel Admin Instan
+                    </h4>
+                    <p>Website ini sekarang dilengkapi dengan <strong>Panel Admin</strong> interaktif! Cukup klik tombol <strong>"Panel Admin"</strong> di menu atas, masukkan kata sandi (<code class="bg-yellow-100 px-2 py-0.5 rounded font-mono text-xs">admin123</code>), dan Anda bisa langsung menambah, mengedit, atau menghapus berita & pengumuman serta mengunggah foto langsung dari HP atau komputer.</p>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-emeraldDark flex items-center gap-2">
+                        <i class="fa-solid fa-list-ol text-goldAccent"></i> Cara Unggah ke GitHub Pages (Online untuk Warga):
+                    </h3>
+                    <ul class="list-disc list-inside space-y-2 bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                        <li>Buat akun gratis di <a href="https://github.com" target="_blank" class="text-emeraldBase font-bold hover:underline">GitHub.com</a>.</li>
+                        <li>Buat Repository baru (misal: <code class="bg-gray-200 px-1 rounded font-mono">radar-kebon-lelang</code>).</li>
+                        <li>Unggah (upload) file <code class="bg-gray-200 px-1 rounded font-mono">index.html</code> ke repository tersebut.</li>
+                        <li>Masuk ke menu <strong>Settings > Pages</strong>, pilih branch <code class="bg-gray-200 px-1 rounded font-mono">main</code>, lalu simpan.</li>
+                        <li>Dalam 1 menit, website berita warga Anda sudah online dan dapat diakses oleh seluruh warga lewat link publik!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= VIEW: PANEL ADMIN (CMS DASHBOARD) ================= -->
+        <div id="view-admin" class="tab-view hidden max-w-6xl mx-auto space-y-8">
+            <div class="bg-emeraldDark text-white p-6 sm:p-8 rounded-2xl shadow-lg flex flex-col md:flex-row justify-between items-center gap-4 border-2 border-goldAccent">
+                <div>
+                    <span class="bg-goldAccent text-emeraldDark text-xs font-bold px-3 py-1 rounded-full uppercase">Administrator Mode</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Panel Kelola Web RADAR KEBON LELANG</h2>
+                    <p class="text-sm text-gray-300">Tambah, edit, hapus berita & pengumuman, serta unggah gambar kegiatan warga dengan mudah.</p>
+                </div>
+                <button onclick="logoutAdmin()" class="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow transition flex items-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket"></i> Keluar Admin
+                </button>
+            </div>
+
+            <!-- Admin Tabs Navigation -->
+            <div class="flex flex-wrap gap-2 border-b pb-4">
+                <button onclick="switchAdminSubTab('berita')" id="admin-tab-berita" class="admin-sub-btn bg-emeraldBase text-goldAccent font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
+                    <i class="fa-solid fa-newspaper mr-1"></i> Kelola Berita Warga
+                </button>
+                <button onclick="switchAdminSubTab('pengumuman')" id="admin-tab-pengumuman" class="admin-sub-btn bg-gray-200 hover:bg-gray-300 text-emeraldDark font-bold px-5 py-2.5 rounded-xl text-sm transition">
+                    <i class="fa-solid fa-clipboard-list mr-1"></i> Kelola Pengumuman
+                </button>
+                <button onclick="resetDataToDefault()" class="ml-auto bg-gray-100 hover:bg-red-100 text-red-700 font-semibold px-4 py-2.5 rounded-xl text-xs transition border border-red-200">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Reset ke Data Default
+                </button>
+            </div>
+
+            <!-- SubTab 1: Kelola Berita -->
+            <div id="admin-subview-berita" class="admin-subview space-y-6">
+                <div class="flex justify-between items-center bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+                    <div>
+                        <h3 class="text-lg font-bold text-emeraldDark">Daftar Berita Warga (<span id="admin-news-count">0</span>)</h3>
+                        <p class="text-xs text-gray-500">Tambah berita baru atau edit berita yang sudah ada.</p>
+                    </div>
+                    <button onclick="openNewsModal()" class="bg-goldAccent hover:bg-goldLight text-emeraldDark font-bold px-4 py-2.5 rounded-xl text-sm shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Tambah Berita Baru
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-emeraldBase text-white text-xs uppercase tracking-wider">
+                                    <th class="p-4">Foto</th>
+                                    <th class="p-4">Judul Berita</th>
+                                    <th class="p-4">Kategori</th>
+                                    <th class="p-4">Tanggal</th>
+                                    <th class="p-4 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-news-table-body" class="divide-y divide-gray-100">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SubTab 2: Kelola Pengumuman -->
+            <div id="admin-subview-pengumuman" class="admin-subview hidden space-y-6">
+                <div class="flex justify-between items-center bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+                    <div>
+                        <h3 class="text-lg font-bold text-emeraldDark">Daftar Pengumuman Warga (<span id="admin-ann-count">0</span>)</h3>
+                        <p class="text-xs text-gray-500">Kelola jadwal kerja bakti, pengajian, posyandu, dan info RT/RW.</p>
+                    </div>
+                    <button onclick="openAnnModal()" class="bg-goldAccent hover:bg-goldLight text-emeraldDark font-bold px-4 py-2.5 rounded-xl text-sm shadow transition flex items-center gap-2">
+                        <i class="fa-solid fa-plus"></i> Tambah Pengumuman Baru
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-emeraldBase text-white text-xs uppercase tracking-wider">
+                                    <th class="p-4">Judul Pengumuman</th>
+                                    <th class="p-4">Kategori</th>
+                                    <th class="p-4">Tanggal & Waktu</th>
+                                    <th class="p-4">Lokasi</th>
+                                    <th class="p-4 text-center">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-ann-table-body" class="divide-y divide-gray-100">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL: Admin Login -->
+    <div id="modal-admin-login" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-gray-100 p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in duration-200">
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 bg-emeraldBase text-goldAccent rounded-full flex items-center justify-center text-xl mx-auto shadow-lg">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-xl font-bold text-emeraldDark">Login Panel Admin</h3>
+                <p class="text-xs text-gray-500">Masukkan kata sandi admin untuk mengelola website.</p>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-700 mb-1">Kata Sandi Admin</label>
+                    <input type="password" id="admin-password" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emeraldBase" placeholder="Masukkan password (default: admin123)">
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeAdminLogin()" class="w-1/2 bg-gray-100 hover:bg-gray-200 text-gray-700 py-3 rounded-xl font-bold text-sm transition">Batal</button>
+                    <button type="submit" class="w-1/2 bg-goldAccent hover:bg-goldLight text-emeraldDark py-3 rounded-xl font-bold text-sm shadow transition">Masuk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Form Berita (Add/Edit) -->
+    <div id="modal-news-form" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-gray-100 p-6 sm:p-8 space-y-6 my-8">
+            <div class="flex justify-between items-center border-b pb-4">
+                <h3 id="news-modal-title" class="text-lg font-bold text-emeraldDark">Tambah Berita Baru</h3>
+                <button onclick="closeNewsModal()" class="text-gray-400 hover:text-gray-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <form onsubmit="saveNews(event)" class="space-y-4 text-sm">
+                <input type="hidden" id="news-id">
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Judul Berita</label>
+                    <input type="text" id="news-judul" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: Kerja Bakti Pembersihan Saluran Air">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">Kategori</label>
+                        <input type="text" id="news-kategori" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: Kegiatan Warga">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">Tanggal</label>
+                        <input type="text" id="news-tanggal" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: 21 Juli 2026">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Penulis / Pelapor</label>
+                    <input type="text" id="news-penulis" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: Budi Santoso">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Foto Berita (Unggah dari HP/Komputer atau URL)</label>
+                    <div class="flex gap-2 items-center">
+                        <input type="file" id="news-file-input" accept="image/*" onchange="previewImageUpload(event)" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emeraldBase file:text-white hover:file:bg-emeraldLight">
+                    </div>
+                    <input type="hidden" id="news-image-base64">
+                    <p class="text-xs text-gray-500 mt-1">Atau gunakan URL foto:</p>
+                    <input type="text" id="news-image-url" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2 text-xs focus:outline-none focus:border-emeraldBase mt-1" placeholder="https://placehold.co/600x400...">
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Isi Berita Lengkap</label>
+                    <textarea id="news-isi" rows="5" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Tulis isi berita lengkap di sini..."></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t">
+                    <button type="button" onclick="closeNewsModal()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-5 py-2.5 rounded-xl font-bold transition">Batal</button>
+                    <button type="submit" class="bg-goldAccent hover:bg-goldLight text-emeraldDark px-6 py-2.5 rounded-xl font-bold shadow transition">Simpan Berita</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: Form Pengumuman (Add/Edit) -->
+    <div id="modal-ann-form" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden border border-gray-100 p-6 sm:p-8 space-y-6 my-8">
+            <div class="flex justify-between items-center border-b pb-4">
+                <h3 id="ann-modal-title" class="text-lg font-bold text-emeraldDark">Tambah Pengumuman Baru</h3>
+                <button onclick="closeAnnModal()" class="text-gray-400 hover:text-gray-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <form onsubmit="saveAnn(event)" class="space-y-4 text-sm">
+                <input type="hidden" id="ann-index">
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Judul Pengumuman</label>
+                    <input type="text" id="ann-judul" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: Kerja Bakti Saluran Air">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">Kategori</label>
+                        <input type="text" id="ann-kategori" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: Kerja Bakti">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">Tanggal</label>
+                        <input type="text" id="ann-tanggal" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: Minggu, 26 Juli 2026">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">Waktu</label>
+                        <input type="text" id="ann-waktu" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: 07.00 WITA">
+                    </div>
+                    <div>
+                        <label class="block font-medium text-gray-700 mb-1">Lokasi</label>
+                        <input type="text" id="ann-lokasi" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Contoh: Masjid Al-Mizan">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-medium text-gray-700 mb-1">Deskripsi / Keterangan</label>
+                    <textarea id="ann-deskripsi" rows="4" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 focus:outline-none focus:border-emeraldBase" placeholder="Tulis rincian pengumuman..."></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-4 border-t">
+                    <button type="button" onclick="closeAnnModal()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-5 py-2.5 rounded-xl font-bold transition">Batal</button>
+                    <button type="submit" class="bg-goldAccent hover:bg-goldLight text-emeraldDark px-6 py-2.5 rounded-xl font-bold shadow transition">Simpan Pengumuman</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-emeraldDark text-white mt-16 border-t-4 border-goldAccent">
+        <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Kolom 1: Identitas -->
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-goldAccent rounded-full flex items-center justify-center text-emeraldDark font-bold text-lg">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white tracking-wide">RADAR KEBON LELANG</h3>
+                </div>
+                <p class="text-xs text-goldLight italic">Media Informasi dan Berita Warga Kebon Lelang</p>
+                <p class="text-xs text-gray-300 leading-relaxed">
+                    Menyajikan informasi kegiatan sosial, keagamaan, dan pembangunan di lingkungan Kebon Lelang secara cepat, akurat, dan bermanfaat bagi seluruh warga.
+                </p>
+            </div>
+
+            <!-- Kolom 2: Alamat Redaksi -->
+            <div class="space-y-3 text-xs sm:text-sm text-gray-300">
+                <h4 class="font-bold text-goldAccent text-base border-b border-emeraldLight pb-2">Alamat Redaksi</h4>
+                <p><strong class="text-white">Sekretariat Masjid Al-Mizan</strong></p>
+                <p>Jl. Scorpio, Lingkungan Selaparang<br>Kelurahan Banjar, Ampenan, Kota Mataram</p>
+                <p class="pt-1"><i class="fa-regular fa-envelope text-goldAccent mr-1"></i> redaksi@kebonlelang.id</p>
+                <p><i class="fa-brands fa-whatsapp text-goldAccent mr-1"></i> +62 896 8672 9315</p>
+            </div>
+
+            <!-- Kolom 3: Menu Cepat & Jam -->
+            <div class="space-y-3 text-xs sm:text-sm text-gray-300">
+                <h4 class="font-bold text-goldAccent text-base border-b border-emeraldLight pb-2">Navigasi Cepat</h4>
+                <div class="grid grid-cols-2 gap-2 font-medium">
+                    <button onclick="switchTab('beranda')" class="text-left hover:text-goldAccent transition">Beranda</button>
+                    <button onclick="switchTab('berita')" class="text-left hover:text-goldAccent transition">Berita Warga</button>
+                    <button onclick="switchTab('pengumuman')" class="text-left hover:text-goldAccent transition">Pengumuman</button>
+                    <button onclick="switchTab('tentang')" class="text-left hover:text-goldAccent transition">Tentang Kami</button>
+                    <button onclick="switchTab('kontak')" class="text-left hover:text-goldAccent transition">Kontak Redaksi</button>
+                    <button onclick="switchTab('panduan')" class="text-left hover:text-goldAccent transition text-goldLight font-bold">Cara Posting</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Bar -->
+        <div class="bg-black/30 py-4 px-4 text-center text-xs text-gray-300 border-t border-emeraldLight flex flex-col sm:flex-row justify-center items-center gap-2">
+            <p>Copyright &copy; 2026 RADAR KEBON LELANG. Seluruh Hak Cipta Dilindungi.</p>
+            <span class="hidden sm:inline">|</span>
+            <button onclick="openAdminLogin()" class="text-goldAccent hover:underline font-semibold text-xs">🔒 Login Admin</button>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" onclick="scrollToTop()" class="fixed bottom-6 right-6 bg-goldAccent text-emeraldDark w-12 h-12 rounded-full shadow-2xl flex items-center justify-center text-lg hover:bg-goldLight hover:scale-110 transition-all z-30 hidden border-2 border-white">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Notification Toast Modal -->
+    <div id="toast-modal" class="fixed top-6 right-6 z-50 transform translate-y-[-200%] transition-all duration-300 bg-emeraldBase text-white px-6 py-3 rounded-xl shadow-2xl border border-goldAccent flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-goldAccent text-xl"></i>
+        <div>
+            <h5 class="font-bold text-sm text-goldAccent" id="toast-title">Berhasil!</h5>
+            <p class="text-xs text-gray-200" id="toast-desc">Pesan Anda berhasil dikirim ke Redaksi.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- DEFAULT DATA & LOCALSTORAGE PERSISTENCE ---
+        const defaultNewsData = [
+            {
+                id: 1,
+                judul: "Sukses! Gotong Royong Pembangunan Gapura Lingkungan Selesai",
+                kategori: "Kegiatan Warga",
+                tanggal: "20 Juli 2026",
+                penulis: "Budi Santoso",
+                image: "https://placehold.co/600x400/1b4d3e/d4af37?text=Gotong+Royong+Gapura",
+                isi: "Warga RT 03 dan RT 04 Kebon Lelang bersama-sama merampungkan pembangunan gapura pintu masuk lingkungan dengan semangat kebersamaan yang tinggi. Kegiatan gotong royong ini dikoordinir langsung oleh Ketua RT setempat dan melibatkan puluhan pemuda serta tokoh masyarakat. Selain memperindah akses masuk lingkungan, kegiatan ini juga mempererat tali silaturahmi antarwarga setelah kerja bakti pembersihan saluran air."
+            },
+            {
+                id: 2,
+                judul: "Pengajian Bulanan DKM Masjid Al-Mizan Hadirkan Tuan Guru H. Ahmad",
+                kategori: "Kegiatan DKM",
+                tanggal: "18 Juli 2026",
+                penulis: "Ustadz Zulkarnain",
+                image: "https://placehold.co/600x400/2c6b56/f3e5ab?text=Pengajian+Masjid",
+                isi: "Dewan Kesejahteraan Masjid (DKM) Al-Mizan kembali menggelar pengajian rutin bulanan yang dihadiri oleh ratusan jamaah dari lingkungan Kebon Lelang dan sekitarnya. Acara dimulai selepas Sholat Isha berjamaah dan dilanjutkan dengan ceramah agama mengenai pentingnya menjaga kerukunan bertetangga dalam pandangan Islam."
+            },
+            {
+                id: 3,
+                judul: "Pelayanan Posyandu Balita dan Lansia Bulan Juli di Balai Warga",
+                kategori: "Posyandu",
+                tanggal: "15 Juli 2026",
+                penulis: "Kader Posyandu",
+                image: "https://placehold.co/600x400/0f382b/d4af37?text=Posyandu+Balita",
+                isi: "Puskesmas Ampenan bersama kader Posyandu Kebon Lelang sukses melaksanakan pemeriksaan kesehatan berkala untuk balita dan lansia. Sebanyak 45 anak balita mendapatkan penimbangan berat badan serta pemberian vitamin A, sementara puluhan lansia melakukan pemeriksaan tekanan darah gratis."
+            }
+        ];
+
+        const defaultPengumumanData = [
+            {
+                judul: "Kerja Bakti Massal Saluran Air",
+                kategori: "Kerja Bakti",
+                tanggal: "Minggu, 26 Juli 2026",
+                waktu: "07.00 WITA - Selesai",
+                lokasi: "Titik kumpul di Halaman Masjid Al-Mizan",
+                deskripsi: "Diharapkan kepada seluruh warga RT 01 s.d. RT 05 membawa alat kebersihan seperti cangkul, parang, dan sapu lidi untuk membersihkan saluran air mengantisipasi musim hujan."
+            },
+            {
+                judul: "Pengajian Rutin Malam Jumat",
+                kategori: "Pengajian",
+                tanggal: "Kamis Malam Jumat, 23 Juli 2026",
+                waktu: "Ba'da Isha (19.30 WITA)",
+                lokasi: "Masjid Al-Mizan Kebon Lelang",
+                deskripsi: "Penceramah: Tuan Guru H. Ahmad Sahroni. Tema kajian: 'Keutamaan Sedekah di Lingkungan Tetangga'. Seluruh jamaah diundang hadir."
+            },
+            {
+                judul: "Jadwal Piket Keamanan Siskamling",
+                kategori: "Informasi RT/RW",
+                tanggal: "Berlaku Pekan Ini",
+                waktu: "22.00 - 04.00 WITA",
+                lokasi: "Pos Ronda Utama RT 03",
+                deskripsi: "Giliran tugas ronda malam minggu ini dijadwalkan untuk Kelompok 2 (Warga Blok B). Diharapkan kehadiran tepat waktu demi keamanan lingkungan."
+            },
+            {
+                judul: "Pelayanan Posyandu & Imunisasi",
+                kategori: "Posyandu",
+                tanggal: "Senin, 27 Juli 2026",
+                waktu: "08.00 - 11.00 WITA",
+                lokasi: "Balai Warga Kebon Lelang",
+                deskripsi: "Layanan penimbangan balita, imunisasi dasar lengkap, serta pemeriksaan kesehatan gratis bagi ibu hamil dan lansia."
+            }
+        ];
+
+        // Load from LocalStorage or initialize default
+        let newsData = JSON.parse(localStorage.getItem('radar_newsData')) || defaultNewsData;
+        let pengumumanData = JSON.parse(localStorage.getItem('radar_pengumumanData')) || defaultPengumumanData;
+
+        function saveDataToStorage() {
+            localStorage.setItem('radar_newsData', JSON.stringify(newsData));
+            localStorage.setItem('radar_pengumumanData', JSON.stringify(pengumumanData));
+        }
+
+        function resetDataToDefault() {
+            newsData = [...defaultNewsData];
+            pengumumanData = [...defaultPengumumanData];
+            saveDataToStorage();
+            renderAll();
+            showToast("Berhasil Reset", "Data website dikembalikan ke default awal.");
+        }
+
+        let currentSlideIndex = 0;
+        let activeNewsId = 1;
+        let isAdminLoggedIn = false;
+
+        // --- DIGITAL CLOCK ---
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('digital-clock').innerText = `${hours}:${minutes}:${seconds} WITA`;
+
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').innerText = now.toLocaleDateString('id-ID', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // --- TAB SWITCHING SPA ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-emeraldLight', 'text-goldAccent', 'font-semibold', 'shadow-inner');
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if(activeBtn) {
+                activeBtn.classList.add('bg-emeraldLight', 'text-goldAccent', 'font-semibold', 'shadow-inner');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- MOBILE MENU TOGGLE ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        function toggleMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // --- RENDER HOME & FULL NEWS & ANNOUNCEMENTS ---
+        function renderAll() {
+            renderNews();
+            renderPengumuman();
+            renderAdminTables();
+            updateSlider();
+        }
+
+        function renderNews() {
+            // Home News (Limit 4)
+            const homeList = document.getElementById('home-news-list');
+            if(homeList) {
+                homeList.innerHTML = newsData.slice(0, 4).map(item => `
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition group">
+                        <div>
+                            <div class="relative overflow-hidden h-48">
+                                <img src="${item.image}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/1b4d3e/d4af37?text=Radar+Kebon+Lelang'">
+                                <span class="absolute top-3 left-3 bg-goldAccent text-emeraldDark text-xs font-bold px-2.5 py-1 rounded-full shadow">${item.kategori}</span>
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <div class="flex items-center gap-3 text-xs text-gray-400">
+                                    <span><i class="fa-regular fa-calendar text-goldAccent"></i> ${item.tanggal}</span>
+                                    <span>•</span>
+                                    <span><i class="fa-regular fa-user text-goldAccent"></i> ${item.penulis}</span>
+                                </div>
+                                <h4 class="font-bold text-emeraldDark text-base sm:text-lg line-clamp-2 group-hover:text-goldAccent transition">${item.judul}</h4>
+                                <p class="text-xs sm:text-sm text-gray-600 line-clamp-2">${item.isi}</p>
+                            </div>
+                        </div>
+                        <div class="p-5 pt-0">
+                            <button onclick="openDetailBerita(${item.id})" class="w-full text-center bg-emeraldBase hover:bg-emeraldLight text-white py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow">
+                                Baca Selengkapnya
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Full News Grid
+            const fullGrid = document.getElementById('full-news-grid');
+            if(fullGrid) {
+                fullGrid.innerHTML = newsData.map(item => `
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition group">
+                        <div>
+                            <div class="relative overflow-hidden h-48">
+                                <img src="${item.image}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/1b4d3e/d4af37?text=Radar+Kebon+Lelang'">
+                                <span class="absolute top-3 left-3 bg-goldAccent text-emeraldDark text-xs font-bold px-2.5 py-1 rounded-full shadow">${item.kategori}</span>
+                            </div>
+                            <div class="p-5 space-y-2">
+                                <div class="flex items-center gap-3 text-xs text-gray-400">
+                                    <span><i class="fa-regular fa-calendar text-goldAccent"></i> ${item.tanggal}</span>
+                                    <span>•</span>
+                                    <span><i class="fa-regular fa-user text-goldAccent"></i> ${item.penulis}</span>
+                                </div>
+                                <h4 class="font-bold text-emeraldDark text-base sm:text-lg line-clamp-2 group-hover:text-goldAccent transition">${item.judul}</h4>
+                                <p class="text-xs sm:text-sm text-gray-600 line-clamp-2">${item.isi}</p>
+                            </div>
+                        </div>
+                        <div class="p-5 pt-0">
+                            <button onclick="openDetailBerita(${item.id})" class="w-full text-center bg-emeraldBase hover:bg-emeraldLight text-white py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow">
+                                Baca Selengkapnya
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderPengumuman() {
+            // Home Sidebar
+            const homeAnn = document.getElementById('home-announcements-list');
+            if(homeAnn) {
+                homeAnn.innerHTML = pengumumanData.slice(0, 3).map(item => `
+                    <div class="p-3 bg-gray-50 rounded-xl border border-gray-100 space-y-1 hover:border-goldAccent transition">
+                        <span class="text-[10px] bg-emeraldBase text-goldAccent px-2 py-0.5 rounded font-bold uppercase">${item.kategori}</span>
+                        <h5 class="font-bold text-emeraldDark text-sm">${item.judul}</h5>
+                        <p class="text-xs text-gray-500"><i class="fa-regular fa-calendar text-goldAccent mr-1"></i> ${item.tanggal}</p>
+                    </div>
+                `).join('');
+            }
+
+            // Full Pengumuman Page
+            const fullAnnGrid = document.getElementById('pengumuman-grid');
+            if(fullAnnGrid) {
+                fullAnnGrid.innerHTML = pengumumanData.map(item => `
+                    <div class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 space-y-4 hover:shadow-xl transition flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <span class="bg-goldAccent text-emeraldDark text-xs font-bold px-3 py-1 rounded-full uppercase shadow-sm">${item.kategori}</span>
+                            <h3 class="text-lg font-bold text-emeraldDark">${item.judul}</h3>
+                            <div class="space-y-1 text-xs text-gray-600 bg-emeraldDark/5 p-3 rounded-xl border-l-2 border-emeraldBase">
+                                <p><strong class="text-emeraldDark">Waktu:</strong> ${item.tanggal} (${item.waktu})</p>
+                                <p><strong class="text-emeraldDark">Lokasi:</strong> ${item.lokasi}</p>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">${item.deskripsi}</p>
+                        </div>
+                        <a href="https://wa.me/6289686729315?text=Halo%20Redaksi,%20saya%20ingin%20bertanya%20tentang%20pengumuman:%20${encodeURIComponent(item.judul)}" target="_blank" class="block text-center bg-emeraldBase hover:bg-emeraldLight text-white py-2.5 rounded-xl text-xs font-bold transition shadow">
+                            <i class="fa-brands fa-whatsapp mr-1"></i> Tanya Info via WA
+                        </a>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // --- FILTER BERITA (PENCARIAN) ---
+        function filterBerita() {
+            const query = document.getElementById('search-berita').value.toLowerCase();
+            const filtered = newsData.filter(item => 
+                item.judul.toLowerCase().includes(query) || 
+                item.isi.toLowerCase().includes(query) ||
+                item.kategori.toLowerCase().includes(query)
+            );
+
+            const fullGrid = document.getElementById('full-news-grid');
+            if(!fullGrid) return;
+
+            if(filtered.length === 0) {
+                fullGrid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500">Berita dengan kata kunci "${query}" tidak ditemukan.</div>`;
+                return;
+            }
+
+            fullGrid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-gray-100 flex flex-col justify-between hover:shadow-xl transition group">
+                    <div>
+                        <div class="relative overflow-hidden h-48">
+                            <img src="${item.image}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/1b4d3e/d4af37?text=Radar+Kebon+Lelang'">
+                            <span class="absolute top-3 left-3 bg-goldAccent text-emeraldDark text-xs font-bold px-2.5 py-1 rounded-full shadow">${item.kategori}</span>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <div class="flex items-center gap-3 text-xs text-gray-400">
+                                <span><i class="fa-regular fa-calendar text-goldAccent"></i> ${item.tanggal}</span>
+                                <span>•</span>
+                                <span><i class="fa-regular fa-user text-goldAccent"></i> ${item.penulis}</span>
+                            </div>
+                            <h4 class="font-bold text-emeraldDark text-base sm:text-lg line-clamp-2 group-hover:text-goldAccent transition">${item.judul}</h4>
+                            <p class="text-xs sm:text-sm text-gray-600 line-clamp-2">${item.isi}</p>
+                        </div>
+                    </div>
+                    <div class="p-5 pt-0">
+                        <button onclick="openDetailBerita(${item.id})" class="w-full text-center bg-emeraldBase hover:bg-emeraldLight text-white py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow">
+                            Baca Selengkapnya
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- DETAIL BERITA VIEW & WA SHARE ---
+        function openDetailBerita(id) {
+            const item = newsData.find(n => n.id === id);
+            if(!item) return;
+
+            activeNewsId = id;
+            document.getElementById('detail-kategori').innerText = item.kategori;
+            document.getElementById('detail-judul').innerText = item.judul;
+            document.getElementById('detail-tanggal').innerText = item.tanggal;
+            document.getElementById('detail-penulis').innerText = item.penulis;
+            document.getElementById('detail-img').src = item.image;
+            document.getElementById('detail-isi').innerHTML = `<p>${item.isi}</p>`;
+
+            switchTab('detail-berita');
+        }
+
+        function shareToWhatsApp() {
+            const item = newsData.find(n => n.id === activeNewsId);
+            if(!item) return;
+            const text = `📰 *RADAR KEBON LELANG*\n\n*${item.judul}*\n\n${item.isi.substring(0, 150)}...\n\nBaca berita lengkapnya di portal warga Kebon Lelang.`;
+            const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        // --- SLIDER DI BERANDA ---
+        function updateSlider() {
+            if(newsData.length === 0) return;
+            if(currentSlideIndex >= newsData.length) currentSlideIndex = 0;
+            const item = newsData[currentSlideIndex];
+            const imgEl = document.getElementById('slider-img');
+            const titleEl = document.getElementById('slider-title');
+            const descEl = document.getElementById('slider-desc');
+            const dateEl = document.getElementById('slider-date');
+
+            if(imgEl && titleEl && descEl) {
+                imgEl.src = item.image;
+                titleEl.innerText = item.judul;
+                descEl.innerText = item.isi;
+                if(dateEl) dateEl.innerHTML = `<i class="fa-regular fa-calendar"></i> ${item.tanggal}`;
+            }
+        }
+
+        function nextSlide() {
+            if(newsData.length === 0) return;
+            currentSlideIndex = (currentSlideIndex + 1) % newsData.length;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            if(newsData.length === 0) return;
+            currentSlideIndex = (currentSlideIndex - 1 + newsData.length) % newsData.length;
+            updateSlider();
+        }
+
+        setInterval(nextSlide, 6000);
+
+        // --- FORM SUBMIT (PESAN/BERITA) ---
+        function submitPesan(e) {
+            e.preventDefault();
+            const nama = document.getElementById('form-nama').value;
+            showToast("Berhasil Dikirim!", `Terima kasih ${nama}, pesan Anda telah diteruskan ke Redaksi.`);
+            e.target.reset();
+        }
+
+        // --- BACK TO TOP SCROLL ---
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.classList.remove('hidden');
+            } else {
+                backToTopBtn.classList.add('hidden');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- ADMIN LOGIN & CMS CONTROLLER ---
+        function openAdminLogin() {
+            if(isAdminLoggedIn) {
+                switchTab('admin');
+                return;
+            }
+            document.getElementById('modal-admin-login').classList.remove('hidden');
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('modal-admin-login').classList.add('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-password').value;
+            if(pass === 'admin123' || pass === 'kebonlelang') {
+                isAdminLoggedIn = true;
+                closeAdminLogin();
+                switchTab('admin');
+                renderAdminTables();
+                showToast("Login Berhasil", "Selamat datang di Panel Admin RADAR KEBON LELANG.");
+                document.getElementById('admin-password').value = '';
+            } else {
+                showToast("Gagal Login", "Kata sandi salah! Gunakan: admin123");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            switchTab('beranda');
+            showToast("Logout", "Anda telah keluar dari Panel Admin.");
+        }
+
+        function switchAdminSubTab(subTab) {
+            document.querySelectorAll('.admin-subview').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`admin-subview-${subTab}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-sub-btn').forEach(btn => {
+                btn.classList.remove('bg-emeraldBase', 'text-goldAccent');
+                btn.classList.add('bg-gray-200', 'text-emeraldDark');
+            });
+            const activeBtn = document.getElementById(`admin-tab-${subTab}`);
+            if(activeBtn) {
+                activeBtn.classList.remove('bg-gray-200', 'text-emeraldDark');
+                activeBtn.classList.add('bg-emeraldBase', 'text-goldAccent');
+            }
+        }
+
+        function renderAdminTables() {
+            // News Table
+            document.getElementById('admin-news-count').innerText = newsData.length;
+            const newsTableBody = document.getElementById('admin-news-table-body');
+            newsTableBody.innerHTML = newsData.map((item, idx) => `
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="p-4">
+                        <img src="${item.image}" alt="" class="w-12 h-12 object-cover rounded-lg shadow" onerror="this.src='https://placehold.co/100x100?text=Foto'">
+                    </td>
+                    <td class="p-4 font-semibold text-emeraldDark">${item.judul}</td>
+                    <td class="p-4"><span class="bg-goldAccent/20 text-emeraldDark px-2.5 py-1 rounded-full text-xs font-bold">${item.kategori}</span></td>
+                    <td class="p-4 text-gray-500 text-xs">${item.tanggal}</td>
+                    <td class="p-4 text-center space-x-2">
+                        <button onclick="editNews(${item.id})" class="bg-blue-50 text-blue-600 hover:bg-blue-100 p-2 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteNews(${item.id})" class="bg-red-50 text-red-600 hover:bg-red-100 p-2 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Announcements Table
+            document.getElementById('admin-ann-count').innerText = pengumumanData.length;
+            const annTableBody = document.getElementById('admin-ann-table-body');
+            annTableBody.innerHTML = pengumumanData.map((item, idx) => `
+                <tr class="hover:bg-gray-50 transition">
+                    <td class="p-4 font-semibold text-emeraldDark">${item.judul}</td>
+                    <td class="p-4"><span class="bg-emeraldBase/10 text-emeraldBase px-2.5 py-1 rounded-full text-xs font-bold">${item.kategori}</span></td>
+                    <td class="p-4 text-gray-500 text-xs">${item.tanggal} (${item.waktu})</td>
+                    <td class="p-4 text-gray-600 text-xs">${item.lokasi}</td>
+                    <td class="p-4 text-center space-x-2">
+                        <button onclick="editAnn(${idx})" class="bg-blue-50 text-blue-600 hover:bg-blue-100 p-2 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteAnn(${idx})" class="bg-red-50 text-red-600 hover:bg-red-100 p-2 rounded-lg text-xs font-bold transition"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // --- IMAGE UPLOAD PREVIEW (FileReader) ---
+        function previewImageUpload(e) {
+            const file = e.target.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = function(uploadEvent) {
+                    document.getElementById('news-image-base64').value = uploadEvent.target.result;
+                    document.getElementById('news-image-url').value = ""; // clear URL
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // --- NEWS CRUD ---
+        function openNewsModal(id = null) {
+            document.getElementById('modal-news-form').classList.remove('hidden');
+            if(id !== null) {
+                document.getElementById('news-modal-title').innerText = "Edit Berita Warga";
+                const item = newsData.find(n => n.id === id);
+                if(item) {
+                    document.getElementById('news-id').value = item.id;
+                    document.getElementById('news-judul').value = item.judul;
+                    document.getElementById('news-kategori').value = item.kategori;
+                    document.getElementById('news-tanggal').value = item.tanggal;
+                    document.getElementById('news-penulis').value = item.penulis;
+                    document.getElementById('news-image-url').value = item.image.startsWith('data:') ? '' : item.image;
+                    document.getElementById('news-image-base64').value = item.image.startsWith('data:') ? item.image : '';
+                    document.getElementById('news-isi').value = item.isi;
+                }
+            } else {
+                document.getElementById('news-modal-title').innerText = "Tambah Berita Baru";
+                document.getElementById('news-id').value = "";
+                document.getElementById('news-judul').value = "";
+                document.getElementById('news-kategori').value = "Kegiatan Warga";
+                document.getElementById('news-tanggal').value = new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'});
+                document.getElementById('news-penulis').value = "Redaksi";
+                document.getElementById('news-image-url').value = "";
+                document.getElementById('news-image-base64').value = "";
+                document.getElementById('news-file-input').value = "";
+                document.getElementById('news-isi').value = "";
+            }
+        }
+
+        function closeNewsModal() {
+            document.getElementById('modal-news-form').classList.add('hidden');
+        }
+
+        function saveNews(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('news-id').value;
+            const base64Img = document.getElementById('news-image-base64').value;
+            const urlImg = document.getElementById('news-image-url').value;
+            
+            let finalImage = base64Img || urlImg || 'https://placehold.co/600x400/1b4d3e/d4af37?text=Radar+Kebon+Lelang';
+
+            const newsObj = {
+                id: idVal ? parseInt(idVal) : Date.now(),
+                judul: document.getElementById('news-judul').value,
+                kategori: document.getElementById('news-kategori').value,
+                tanggal: document.getElementById('news-tanggal').value,
+                penulis: document.getElementById('news-penulis').value,
+                image: finalImage,
+                isi: document.getElementById('news-isi').value
+            };
+
+            if(idVal) {
+                const index = newsData.findIndex(n => n.id === parseInt(idVal));
+                if(index !== -1) newsData[index] = newsObj;
+                showToast("Berita Diperbarui", "Perubahan berita berhasil disimpan.");
+            } else {
+                newsData.unshift(newsObj);
+                showToast("Berita Ditambahkan", "Berita warga baru berhasil dipublikasikan.");
+            }
+
+            saveDataToStorage();
+            renderAll();
+            closeNewsModal();
+        }
+
+        function editNews(id) {
+            openNewsModal(id);
+        }
+
+        function deleteNews(id) {
+            if(confirm("Apakah Anda yakin ingin menghapus berita ini?")) {
+                newsData = newsData.filter(n => n.id !== id);
+                saveDataToStorage();
+                renderAll();
+                showToast("Berita Dihapus", "Berita berhasil dihapus dari sistem.");
+            }
+        }
+
+        // --- ANNOUNCEMENT CRUD ---
+        function openAnnModal(idx = null) {
+            document.getElementById('modal-ann-form').classList.remove('hidden');
+            if(idx !== null) {
+                document.getElementById('ann-modal-title').innerText = "Edit Pengumuman";
+                const item = pengumumanData[idx];
+                if(item) {
+                    document.getElementById('ann-index').value = idx;
+                    document.getElementById('ann-judul').value = item.judul;
+                    document.getElementById('ann-kategori').value = item.kategori;
+                    document.getElementById('ann-tanggal').value = item.tanggal;
+                    document.getElementById('ann-waktu').value = item.waktu;
+                    document.getElementById('ann-lokasi').value = item.lokasi;
+                    document.getElementById('ann-deskripsi').value = item.deskripsi;
+                }
+            } else {
+                document.getElementById('ann-modal-title').innerText = "Tambah Pengumuman Baru";
+                document.getElementById('ann-index').value = "";
+                document.getElementById('ann-judul').value = "";
+                document.getElementById('ann-kategori').value = "Informasi RT/RW";
+                document.getElementById('ann-tanggal').value = "";
+                document.getElementById('ann-waktu').value = "";
+                document.getElementById('ann-lokasi').value = "";
+                document.getElementById('ann-deskripsi').value = "";
+            }
+        }
+
+        function closeAnnModal() {
+            document.getElementById('modal-ann-form').classList.add('hidden');
+        }
+
+        function saveAnn(e) {
+            e.preventDefault();
+            const idxVal = document.getElementById('ann-index').value;
+
+            const annObj = {
+                judul: document.getElementById('ann-judul').value,
+                kategori: document.getElementById('ann-kategori').value,
+                tanggal: document.getElementById('ann-tanggal').value,
+                waktu: document.getElementById('ann-waktu').value,
+                lokasi: document.getElementById('ann-lokasi').value,
+                deskripsi: document.getElementById('ann-deskripsi').value
+            };
+
+            if(idxVal !== "") {
+                pengumumanData[parseInt(idxVal)] = annObj;
+                showToast("Pengumuman Diperbarui", "Perubahan pengumuman berhasil disimpan.");
+            } else {
+                pengumumanData.unshift(annObj);
+                showToast("Pengumuman Ditambahkan", "Pengumuman baru berhasil dipublikasikan.");
+            }
+
+            saveDataToStorage();
+            renderAll();
+            closeAnnModal();
+        }
+
+        function editAnn(idx) {
+            openAnnModal(idx);
+        }
+
+        function deleteAnn(idx) {
+            if(confirm("Apakah Anda yakin ingin menghapus pengumuman ini?")) {
+                pengumumanData.splice(idx, 1);
+                saveDataToStorage();
+                renderAll();
+                showToast("Pengumuman Dihapus", "Pengumuman berhasil dihapus dari sistem.");
+            }
+        }
+
+        // --- TOAST NOTIFICATION MODAL ---
+        function showToast(title, desc) {
+            const toast = document.getElementById('toast-modal');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-desc').innerText = desc;
+            toast.classList.remove('translate-y-[-200%]');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-200%]');
+            }, 4000);
+        }
+
+        // Initial render on load
+        window.onload = function() {
+            renderAll();
+        }
+    </script>
+</body>
+</html>
